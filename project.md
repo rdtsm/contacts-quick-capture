@@ -210,8 +210,12 @@ a button that saves one double-click.
 - **The screenshot method is deliberate.** `docs/screenshot.png` is regenerated with a
   temporary Playwright install and a fictional card (Dr. Mara Whitfield / Northwind Labs,
   555-01xx numbers); the generating `shot.py` is kept out of this public repo, and the
-  browser cache (~540 MB) is uninstalled afterwards. Full method is in Claude's memory
-  for this project.
+  browser cache (~540 MB) is uninstalled afterwards. Method: install `playwright` into
+  `.venv` and run `playwright install chromium`; render the card as HTML and screenshot it;
+  inject it as a data-URI thumbnail into the running app (localhost:8321), fill every form
+  field to match the card, set the confidence pill (`showConf(96,'')`) and the success box;
+  screenshot the app's `.card` element at device scale factor 2. Afterwards
+  `./.venv/bin/playwright uninstall` and `pip uninstall -y playwright pyee greenlet`.
 
 ## Gotchas no test can encode
 
